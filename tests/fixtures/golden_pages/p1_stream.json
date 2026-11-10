@@ -1,0 +1,1282 @@
+[
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.4127544Z",
+    "response": "By",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.4224403Z",
+    "response": " Authority",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.4334954Z",
+    "response": " Of",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.4513115Z",
+    "response": "\nTHE",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.4605154Z",
+    "response": " UN",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.4694332Z",
+    "response": "IT",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.478523Z",
+    "response": "ED",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.4874954Z",
+    "response": " ST",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.497353Z",
+    "response": "AT",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.5061777Z",
+    "response": "ES",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.5159409Z",
+    "response": " OF",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.5244614Z",
+    "response": " AM",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.5331507Z",
+    "response": "ER",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.5426619Z",
+    "response": "ICA",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.5616746Z",
+    "response": "\nLeg",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.5701825Z",
+    "response": "ally",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.5790236Z",
+    "response": " B",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.58858Z",
+    "response": "inding",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.5978516Z",
+    "response": " Document",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.6163481Z",
+    "response": "\n\nBy",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.6243651Z",
+    "response": " the",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.6333494Z",
+    "response": " Authority",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.6433678Z",
+    "response": " V",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.6516741Z",
+    "response": "ested",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.6621011Z",
+    "response": " By",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.6706117Z",
+    "response": " Part",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.6886631Z",
+    "response": " 5",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.6982956Z",
+    "response": " of",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.7066762Z",
+    "response": " the",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.7167039Z",
+    "response": " United",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.7253135Z",
+    "response": " States",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.7343218Z",
+    "response": " Code",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.7443116Z",
+    "response": " §",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.7630453Z",
+    "response": " 5",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.7715524Z",
+    "response": "5",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.7811301Z",
+    "response": "2",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.7899631Z",
+    "response": "(a",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.799982Z",
+    "response": ")",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.8078548Z",
+    "response": " and",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.818152Z",
+    "response": " Part",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.8365791Z",
+    "response": " 1",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.8454933Z",
+    "response": " of",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.8535197Z",
+    "response": " the",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.8643269Z",
+    "response": " Code",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.8740027Z",
+    "response": " of",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.8837612Z",
+    "response": " Reg",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.8917792Z",
+    "response": "ulations",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9018349Z",
+    "response": " §",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9202911Z",
+    "response": " 5",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9301321Z",
+    "response": "1",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9386531Z",
+    "response": " the",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9487037Z",
+    "response": " attached",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9572151Z",
+    "response": " document",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9673274Z",
+    "response": " has",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9758991Z",
+    "response": " been",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9851194Z",
+    "response": " d",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:13.9961457Z",
+    "response": "uly",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.0042975Z",
+    "response": " IN",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.0146999Z",
+    "response": "C",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.0232163Z",
+    "response": "OR",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.0327768Z",
+    "response": "P",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.0412978Z",
+    "response": "OR",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.0506087Z",
+    "response": "ATED",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.06095Z",
+    "response": " BY",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.0705598Z",
+    "response": " RE",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.07961Z",
+    "response": "FER",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.0884508Z",
+    "response": "ENCE",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.0981284Z",
+    "response": " and",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1075167Z",
+    "response": " shall",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1160247Z",
+    "response": " be",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1263752Z",
+    "response": " considered",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1355505Z",
+    "response": " legally",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1441136Z",
+    "response": " binding",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1539089Z",
+    "response": " upon",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1642497Z",
+    "response": " all",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1737893Z",
+    "response": " citizens",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1833066Z",
+    "response": " and",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.1924757Z",
+    "response": " residents",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.2020022Z",
+    "response": " of",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.2127118Z",
+    "response": " the",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.2217175Z",
+    "response": " United",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.2312259Z",
+    "response": " States",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.2401668Z",
+    "response": " of",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.2501788Z",
+    "response": " America",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.2599094Z",
+    "response": ".",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.2693573Z",
+    "response": "\n\nHE",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.27952Z",
+    "response": "ED",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.2892776Z",
+    "response": " THIS",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.298668Z",
+    "response": " NOT",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.3077121Z",
+    "response": "ICE",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.3174817Z",
+    "response": ":",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.327218Z",
+    "response": " Criminal",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.3367249Z",
+    "response": " penalties",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.3457483Z",
+    "response": " may",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.3555938Z",
+    "response": " apply",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.3648438Z",
+    "response": " for",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.3738614Z",
+    "response": " non",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.3834059Z",
+    "response": "compl",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.3928874Z",
+    "response": "iance",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4026688Z",
+    "response": ".",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4116814Z",
+    "response": "\n\nDocument",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4215323Z",
+    "response": " Name",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4313925Z",
+    "response": ":",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4394088Z",
+    "response": " AC",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4498717Z",
+    "response": "GI",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4589018Z",
+    "response": "H",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4684227Z",
+    "response": ":",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4781981Z",
+    "response": " Industrial",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4876553Z",
+    "response": " Vent",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.4970812Z",
+    "response": "ilation",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.506527Z",
+    "response": " Manual",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.5252393Z",
+    "response": "\n\nC",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.5353923Z",
+    "response": "FR",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.5457768Z",
+    "response": " Section",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.5547996Z",
+    "response": "(s",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.5654613Z",
+    "response": "):",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.5842572Z",
+    "response": " 4",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.5939989Z",
+    "response": "0",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6030107Z",
+    "response": " C",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6132482Z",
+    "response": "FR",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6318058Z",
+    "response": " 6",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6398381Z",
+    "response": "3",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6503235Z",
+    "response": ".",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6595378Z",
+    "response": "2",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6690507Z",
+    "response": "9",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6783251Z",
+    "response": "8",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6881088Z",
+    "response": "4",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.6976264Z",
+    "response": "(e",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.7064332Z",
+    "response": ")",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.7159404Z",
+    "response": "\n\nStand",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.7245895Z",
+    "response": "ards",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.7342153Z",
+    "response": " Body",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.7436888Z",
+    "response": ":",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.752197Z",
+    "response": " American",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.7632129Z",
+    "response": " Conference",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.7724418Z",
+    "response": " of",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.782599Z",
+    "response": " Government",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.7915682Z",
+    "response": "al",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.8020768Z",
+    "response": " Industrial",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.811987Z",
+    "response": " H",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.8204963Z",
+    "response": "yg",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.8309048Z",
+    "response": "ien",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.8400958Z",
+    "response": "ists",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.8592907Z",
+    "response": "\n\nOff",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.8694474Z",
+    "response": "icial",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.8791619Z",
+    "response": " In",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.8886711Z",
+    "response": "corpor",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.8982775Z",
+    "response": "ator",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.9079551Z",
+    "response": ":",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.9177198Z",
+    "response": "\nTHE",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.9268898Z",
+    "response": " EX",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.9365454Z",
+    "response": "EC",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.9460538Z",
+    "response": "UT",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.9554119Z",
+    "response": "IVE",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.9645356Z",
+    "response": " DI",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.974376Z",
+    "response": "RECT",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:14.9842425Z",
+    "response": "OR",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0029291Z",
+    "response": "\nOFF",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0136611Z",
+    "response": "ICE",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0233895Z",
+    "response": " OF",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0341352Z",
+    "response": " THE",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0433199Z",
+    "response": " F",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0542272Z",
+    "response": "ED",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0632609Z",
+    "response": "ER",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0728775Z",
+    "response": "AL",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0832437Z",
+    "response": " REG",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.0917597Z",
+    "response": "IST",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.1015772Z",
+    "response": "ER",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.1197404Z",
+    "response": "\nW",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.1306231Z",
+    "response": "ASH",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.1386363Z",
+    "response": "ING",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.1483272Z",
+    "response": "TON",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.1572079Z",
+    "response": ",",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.1676049Z",
+    "response": " D",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.1772995Z",
+    "response": ".C",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.18681Z",
+    "response": ".",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:20:15.1964253Z",
+    "response": "",
+    "done": true,
+    "done_reason": "stop",
+    "context": [
+      59248,
+      59250,
+      59253,
+      10,
+      91,
+      4306,
+      45,
+      48,
+      93,
+      10026,
+      7404,
+      49600,
+      58,
+      59277,
+      59254,
+      10,
+      59267,
+      59268,
+      10,
+      3313,
+      33116,
+      10093,
+      10,
+      34581,
+      10401,
+      2105,
+      3419,
+      8029,
+      1665,
+      2491,
+      6778,
+      13816,
+      1239,
+      33510,
+      10,
+      26739,
+      1768,
+      472,
+      8400,
+      20650,
+      378,
+      3313,
+      283,
+      33116,
+      788,
+      15066,
+      6503,
+      5722,
+      32,
+      53,
+      325,
+      283,
+      5830,
+      6447,
+      11789,
+      19513,
+      32,
+      53,
+      53,
+      50,
+      8684,
+      41,
+      332,
+      5722,
+      32,
+      49,
+      325,
+      283,
+      11789,
+      325,
+      4840,
+      13148,
+      19513,
+      32,
+      53,
+      49,
+      283,
+      21322,
+      4576,
+      1023,
+      1554,
+      274,
+      6674,
+      4350,
+      67,
+      1884,
+      80,
+      1884,
+      29413,
+      20912,
+      7811,
+      45431,
+      29938,
+      332,
+      8221,
+      424,
+      8397,
+      40854,
+      22214,
+      7520,
+      873,
+      15420,
+      332,
+      15490,
+      325,
+      283,
+      5830,
+      6447,
+      325,
+      8455,
+      1787,
+      4019,
+      3419,
+      30381,
+      8419,
+      13035,
+      58,
+      56096,
+      46983,
+      1499,
+      6857,
+      412,
+      2747,
+      13603,
+      7798,
+      1787,
+      14006,
+      11084,
+      58,
+      22086,
+      44876,
+      72,
+      58,
+      36744,
+      34807,
+      22922,
+      40877,
+      378,
+      67,
+      15194,
+      16445,
+      3113,
+      3380,
+      32,
+      52,
+      48,
+      387,
+      15194,
+      32,
+      54,
+      51,
+      46,
+      50,
+      57,
+      56,
+      52,
+      6256,
+      1698,
+      22579,
+      4052,
+      27929,
+      58,
+      5598,
+      20723,
+      325,
+      13556,
+      284,
+      36744,
+      554,
+      10204,
+      1719,
+      2917,
+      378,
+      8250,
+      4853,
+      894,
+      59124,
+      1690,
+      922,
+      34581,
+      9045,
+      7222,
+      3156,
+      16480,
+      18092,
+      23378,
+      1884,
+      10,
+      52882,
+      13035,
+      6778,
+      8088,
+      523,
+      3419,
+      1239,
+      2119,
+      34309,
+      10362,
+      1239,
+      10,
+      87,
+      17826,
+      4186,
+      31602,
+      44,
+      475,
+      3410,
+      46
+    ],
+    "total_duration": 50287302800,
+    "load_duration": 88103200,
+    "prompt_eval_count": 4048,
+    "prompt_eval_cached_count": 5,
+    "prompt_eval_duration": 48027670000,
+    "eval_count": 190,
+    "eval_duration": 1783287000
+  }
+]

@@ -1,0 +1,99 @@
+Q'= Q 
+K 
+[2.3] 
+where: 
+Q = actual ventilation rate, cfm 
+Q' = effective ventilation rate, cfm 
+K = a factor to allow for incomplete mixing 
+Equation 2.2 then becomes: 
+[2.4] 
+This K factor is based on several considerations: 
+I. The efficiency of mixing and distribution of replace-
+ment air introduced into the room or space being 
+ventilated (see Figure 2-1). 
+2. The toxicity of the solvent. Although TL V and toxicity 
+are not synonymous, the following guidelines have 
+been suggested for choosing the appropriate K value: 
+Slightly toxic material: TLV > 500 ppm 
+Moderately toxic material: TLV:C:;100-500 ppm 
+Highly toxic material: TLV< 100 ppm 
+3. A judgement of any other circumstances which the 
+industrial hygienist determined to be of importance 
+based on experience and the individual problem. In-
+cluded in these criteria are such considerations as: 
+a. Duration of the process, operational cycle, and 
+normal locations of workers relative to sources of 
+contamination. 
+b. Location and number of points of generation of the 
+contaminant in the workroom or area. 
+c. Seasonal changes in the amount of natural ventilation. 
+d. Reduction in operational effectiveness of me chan i-
+cal air moving devices. 
+e. Other circumstances which may affect the concen-
+tration of hazardous material in the breathing zone 
+of the workers. 
+The K value selected, depending on the above considerations, 
+ranges from I to 10. 
+2.3.2 Calculating Dilution Ventilation for Steady-State 
+Concentration: The concentration of a gas or vapor at a 
+steady state can be expressed by the material balance equation 
+Q'=~ 
+C 
+Therefore, the rate of flow of uncontaminated air required to 
+maintain the atmospheric concentration of a hazardous mate-
+rial at an acceptable level can be easily calculated if the 
+generation rate can be determined. Usually, the acceptable 
+concentration (C) expressed in parts per million (ppm) is 
+General Industrial Ventilation 
+2-5 
+considered to be the TLV. For liquid solvents, the rate of 
+generation is 
+G 
+where: 
+CONSTANT x SG x ER 
+MW 
+G = generation rate, cfm 
+CONSTANT = the volume in ft3 that I pt of liquid, when 
+vaporized, will occupy at STP, ft3/pt 
+SG = Specific gravity of volatile liquid 
+ER = evaporation rate of liquid, pts/min 
+MW = molecular weight of liquid 
+Thus, Q' = G + C can be expressed as 
+Q' = 403 x 1 0
+6 x SG x ER 
+MWxC 
+EXAMPLE PROBLEM 
+[2.5] 
+Methyl chloroform is lost by evaporation from a tank at a 
+rate of 1.5 pints per 60 minutes. What is the effective venti-
+lation rate (Q') and the actual ventilation rate (Q) required to 
+maintain the vapor concentration at the TL V? 
+TLV = 350 ppm, SG = 132, MW = 133.4, Assume K = 5 
+Assuming perfect dilution, the effective ventilation rate (Q') is 
+Q' = (403)(10
+6
+) (1.32) (15/60) 
+(133.4) (350) 
+For incomplete mixing, the actual ventilation rate (Q) is 
+Q = (403) (106 ) (1.32) (1.5/60) (5) 
+(133.4) (350) 
+2.3.3 Contaminant Concentration Buildup (see Figure 
+2-2): The concentration of a contaminant can be calculated 
+after any change oftime. Rearranging the differential material 
+balance results in 
+dC 
+dt 
+G-Q'C 
+V 
+which can be integrated to yield 
+In[G-Q'C2 ) = 
+G-Q'C1 
+[2.6] 
+where subscript 1 refers to the initial condition and subscript 
+2 refers to the final condition. If it is desired to calculate the 
+time required to reach a given concentration, then rearranging 
+t2 - t 1, or 6.t, gives 
+6t = _~[ln[G - Q'C2 )] 
+Q' 
+G-Q'C1 
+[2.7] 

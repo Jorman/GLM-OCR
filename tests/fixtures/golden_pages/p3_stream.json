@@ -1,0 +1,437 @@
+[
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:02.9567963Z",
+    "response": "IND",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:02.9661841Z",
+    "response": "UST",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:02.9775249Z",
+    "response": "RI",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:02.9870649Z",
+    "response": "AL",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.0041685Z",
+    "response": "\nVENT",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.0125385Z",
+    "response": "IL",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.0218787Z",
+    "response": "ATION",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.0388997Z",
+    "response": "\n\nA",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.0478659Z",
+    "response": " Manual",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.0574524Z",
+    "response": " of",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.0659906Z",
+    "response": " Re",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.0747259Z",
+    "response": "commended",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.0834169Z",
+    "response": " Practice",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.1011768Z",
+    "response": "\n\n2",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.1096847Z",
+    "response": "3",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.1177961Z",
+    "response": "rd",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.1266936Z",
+    "response": " Edition",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.1456057Z",
+    "response": "\n\n1",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.1545585Z",
+    "response": "9",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.1641812Z",
+    "response": "9",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.1761343Z",
+    "response": "8",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.1952672Z",
+    "response": "\n\nAmerican",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2038011Z",
+    "response": " Conference",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2115298Z",
+    "response": " of",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2210386Z",
+    "response": " Government",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2290623Z",
+    "response": "al",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2395395Z",
+    "response": " Industrial",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2480486Z",
+    "response": " H",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2571013Z",
+    "response": "yg",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2657529Z",
+    "response": "ien",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2742736Z",
+    "response": "ists",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.2926378Z",
+    "response": "\n1",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3010376Z",
+    "response": "3",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3095447Z",
+    "response": "3",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3178075Z",
+    "response": "0",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3270172Z",
+    "response": " K",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3351677Z",
+    "response": "emper",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.344293Z",
+    "response": " Me",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3528183Z",
+    "response": "adow",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3614823Z",
+    "response": " Drive",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3792202Z",
+    "response": "\nC",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3872364Z",
+    "response": "inc",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.3967638Z",
+    "response": "inn",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.4075345Z",
+    "response": "ati",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.4161557Z",
+    "response": ",",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.4254465Z",
+    "response": " Ohio",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.4438653Z",
+    "response": " 4",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.4533938Z",
+    "response": "5",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.463089Z",
+    "response": "2",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.4724467Z",
+    "response": "4",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.4817383Z",
+    "response": "0",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.4917542Z",
+    "response": "-",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.5009546Z",
+    "response": "1",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.5099725Z",
+    "response": "6",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.5194291Z",
+    "response": "3",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.5289408Z",
+    "response": "4",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:21:03.5381746Z",
+    "response": "",
+    "done": true,
+    "done_reason": "stop",
+    "context": [
+      59248,
+      59250,
+      59253,
+      10,
+      91,
+      4306,
+      45,
+      48,
+      93,
+      10026,
+      7404,
+      49600,
+      58,
+      59277,
+      59254,
+      10,
+      59267,
+      59268,
+      10,
+      10802,
+      17972,
+      9451,
+      2119,
+      10,
+      28646,
+      3921,
+      8561,
+      378,
+      65,
+      40877,
+      325,
+      1702,
+      50066,
+      32735,
+      378,
+      50,
+      51,
+      11471,
+      28966,
+      378,
+      49,
+      57,
+      57,
+      56,
+      378,
+      41406,
+      20723,
+      325,
+      13556,
+      284,
+      36744,
+      554,
+      10204,
+      1719,
+      2917,
+      10,
+      49,
+      51,
+      51,
+      48,
+      831,
+      29108,
+      5113,
+      8005,
+      31632,
+      10,
+      67,
+      3570,
+      7585,
+      5897,
+      44,
+      25995,
+      32,
+      52,
+      53,
+      50,
+      52,
+      48,
+      45,
+      49,
+      54,
+      51,
+      52
+    ],
+    "total_duration": 48056181400,
+    "load_duration": 31018000,
+    "prompt_eval_count": 4048,
+    "prompt_eval_cached_count": 5,
+    "prompt_eval_duration": 47236216000,
+    "eval_count": 65,
+    "eval_duration": 580797000
+  }
+]

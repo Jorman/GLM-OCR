@@ -21,9 +21,12 @@ document.addEventListener('DOMContentLoaded', () => {
         timerStartTime: null,
         settings: {
             ollamaUrl: 'http://localhost:11434',
-            model: 'glm-ocr:latest',
+            model: 'frob/unlimited-ocr:latest',
             dpi: 200,
-            temperature: 0.1
+            temperature: 0.1,
+            engine: 'baidu',
+            datalabApiKeyMasked: '',
+            hasDatalabKey: false
         },
         logs: []
     };
@@ -36,17 +39,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // Load saved settings from server (persisted in config.json) with fallback to localStorage
     async function loadServerConfig() {
         try {
-            const res = await fetch('/api/config');
+            const res = await fetch('/api/settings');
             if (res.ok) {
                 const cfg = await res.json();
                 if (cfg.ollama_base_url) state.settings.ollamaUrl = cfg.ollama_base_url;
                 if (cfg.default_model) state.settings.model = cfg.default_model;
                 if (cfg.default_dpi) state.settings.dpi = cfg.default_dpi;
                 if (cfg.temperature !== undefined) state.settings.temperature = cfg.temperature;
+                if (cfg.ocr_engine) state.settings.engine = cfg.ocr_engine;
+                if (cfg.datalab_api_key_masked) state.settings.datalabApiKeyMasked = cfg.datalab_api_key_masked;
+                state.settings.hasDatalabKey = !!cfg.has_datalab_key;
+
+                syncEngineUi();
             }
         } catch (e) {
             try {
-                const saved = localStorage.getItem('glm_ocr_settings');
+                const saved = localStorage.getItem('baidu_ocr_settings') || localStorage.getItem('glm_ocr_settings');
                 if (saved) Object.assign(state.settings, JSON.parse(saved));
             } catch (err) {}
         }
@@ -134,10 +142,19 @@ document.addEventListener('DOMContentLoaded', () => {
         splitFormattedPane: document.getElementById('split-formatted-pane'),
         subSplitter: document.getElementById('sub-splitter'),
 
+        // Engine Selector
+        selectEngine: document.getElementById('select-engine'),
+
         // Settings Modal
         settingsModal: document.getElementById('settings-modal'),
         btnCloseSettings: document.getElementById('btn-close-settings'),
         btnSaveSettings: document.getElementById('btn-save-settings'),
+        settingDefaultEngine: document.getElementById('setting-default-engine'),
+        settingDatalabApiKey: document.getElementById('setting-datalab-api-key'),
+        btnToggleDatalabKey: document.getElementById('btn-toggle-datalab-key'),
+        btnTestDatalab: document.getElementById('btn-test-datalab'),
+        datalabStatusFeedback: document.getElementById('datalab-status-feedback'),
+        datalabConfiguredBadge: document.getElementById('datalab-configured-badge'),
         btnTestConnection: document.getElementById('btn-test-connection'),
         connectionStatusFeedback: document.getElementById('connection-status-feedback'),
         settingOllamaUrl: document.getElementById('setting-ollama-url'),
@@ -196,7 +213,42 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
     refreshIcons();
-    addLog('INFO', 'GLM-OCR Studio inizializzato.');
+    addLog('INFO', 'Baidu Unlimited-OCR Studio inizializzato.');
+
+    function syncEngineUi() {
+        const eng = state.settings.engine || 'baidu';
+        if (elements.selectEngine) elements.selectEngine.value = eng;
+        if (elements.settingDefaultEngine) elements.settingDefaultEngine.value = eng;
+
+        if (elements.datalabConfiguredBadge) {
+            if (state.settings.hasDatalabKey) {
+                elements.datalabConfiguredBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+                elements.datalabConfiguredBadge.textContent = `✓ Configurato (${state.settings.datalabApiKeyMasked || 'Attivo'})`;
+            } else {
+                elements.datalabConfiguredBadge.className = 'text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700';
+                elements.datalabConfiguredBadge.textContent = 'Da configurare';
+            }
+        }
+
+        if (elements.settingDatalabApiKey && state.settings.datalabApiKeyMasked && !elements.settingDatalabApiKey.value) {
+            elements.settingDatalabApiKey.placeholder = `Attuale: ${state.settings.datalabApiKeyMasked}`;
+        }
+
+        if (eng === 'datalab') {
+            if (elements.ollamaStatusDot) elements.ollamaStatusDot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+            if (elements.ollamaStatusText) elements.ollamaStatusText.textContent = state.settings.hasDatalabKey ? 'Datalab Cloud (Pronto)' : 'Datalab Cloud (Chiave non configurata)';
+        } else {
+            checkOllamaHealth();
+        }
+    }
+
+    if (elements.selectEngine) {
+        elements.selectEngine.addEventListener('change', (e) => {
+            state.settings.engine = e.target.value;
+            syncEngineUi();
+            addLog('INFO', `Motore OCR attivo: ${state.settings.engine === 'datalab' ? 'Datalab Cloud Engine' : 'Baidu Unlimited-OCR (Locale)'}`);
+        });
+    }
 
     // Configure Marked.js
     if (window.marked) {
@@ -211,20 +263,23 @@ document.addEventListener('DOMContentLoaded', () => {
     let installedOllamaModels = [];
     let activePullSource = null;
 
-    // Modelli ufficiali supportati da Ollama per GLM-OCR
-    const OFFICIAL_GLM_MODELS = [
-        { id: "glm-ocr:latest", label: "glm-ocr:latest (Ufficiale - Consigliato)" },
-        { id: "glm-ocr:q8_0", label: "glm-ocr:q8_0 (Ufficiale - Quantizzato 8-bit)" }
+    // Modelli supportati per Baidu Unlimited-OCR locale
+    const OFFICIAL_BAIDU_MODELS = [
+        { id: "frob/unlimited-ocr:latest", label: "frob/unlimited-ocr:latest (Baidu Unlimited-OCR)" }
     ];
 
     function openSettingsModal() {
         elements.settingsModal.classList.remove('hidden');
+        if (elements.settingDefaultEngine) elements.settingDefaultEngine.value = state.settings.engine || 'baidu';
         elements.settingOllamaUrl.value = state.settings.ollamaUrl;
         elements.settingModelName.value = state.settings.model;
-        elements.selectInstalledModels.value = state.settings.model;
+        if (elements.selectInstalledModels) elements.selectInstalledModels.value = state.settings.model;
         elements.settingPdfDpi.value = state.settings.dpi;
         elements.settingTemperature.value = state.settings.temperature;
-        runConnectionTest();
+        syncEngineUi();
+        if (state.settings.engine === 'baidu') {
+            runConnectionTest();
+        }
     }
 
     // Check Ollama Health & Model Availability
@@ -608,6 +663,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const thumb = document.createElement('button');
             const isSelected = (p.page_num === state.currentPage);
             const isCompleted = (p.ocr_status === 'completed');
+            const isWarning = (p.ocr_status === 'completed_with_warning');
             const isProcessing = (p.ocr_status === 'processing');
             const isError = (p.ocr_status === 'error');
 
@@ -618,6 +674,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 // Selezione attiva: VERDE
                 colorClasses = 'border-emerald-500 bg-emerald-500/25 text-emerald-300 font-bold ring-1 ring-emerald-500 shadow-sm';
                 dot = '<span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>';
+            } else if (isWarning) {
+                // Pagina completata con avviso: AMBER
+                colorClasses = 'border-amber-500/80 bg-amber-500/15 text-amber-300 font-medium hover:bg-amber-500/25';
+                dot = '<span class="w-2 h-2 rounded-full bg-amber-400 inline-block" title="Completata con avviso"></span>';
             } else if (isCompleted) {
                 // Pagina completata: BLU / CYAN
                 colorClasses = 'border-blue-500/70 bg-blue-500/15 text-blue-300 font-medium hover:bg-blue-500/25';
@@ -713,9 +773,17 @@ document.addEventListener('DOMContentLoaded', () => {
         const result = pageData.ocr_result || '';
 
         // Status badge
-        if (status === 'completed') {
-            elements.pageStatusBadge.textContent = 'Completato';
-            elements.pageStatusBadge.className = 'px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        if (status === 'completed' || status === 'completed_with_warning') {
+            if (status === 'completed_with_warning') {
+                elements.pageStatusBadge.textContent = 'Completato con avviso';
+                elements.pageStatusBadge.className = 'px-2 py-0.5 rounded text-[11px] font-medium bg-amber-500/15 text-amber-400 border border-amber-500/30';
+                if (pageData.error_message) {
+                    console.warn(`[Pagina ${pageData.page_num}] Completata con avviso: ${pageData.error_message}`);
+                }
+            } else {
+                elements.pageStatusBadge.textContent = 'Completato';
+                elements.pageStatusBadge.className = 'px-2 py-0.5 rounded text-[11px] font-medium bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+            }
             elements.pageDurationLabel.textContent = `⏱️ ${pageData.ocr_duration || 0}s`;
             elements.pageDurationLabel.classList.remove('hidden');
             elements.pageStreamingIndicator.classList.add('hidden');
@@ -1125,7 +1193,7 @@ document.addEventListener('DOMContentLoaded', () => {
         elements.formattedContent.innerHTML = '<span class="text-slate-500 italic">In attesa dei primi token dal modello...</span>';
         elements.formattedContentSplit.innerHTML = '<span class="text-slate-500 italic">In attesa dei primi token dal modello...</span>';
 
-        const sseUrl = `/api/document/${state.docId}/page/${targetPageNum}/ocr-stream?prompt=${encodeURIComponent(prompt)}&model=${encodeURIComponent(state.settings.model)}`;
+        const sseUrl = `/api/document/${state.docId}/page/${targetPageNum}/ocr-stream?prompt=${encodeURIComponent(prompt)}&model=${encodeURIComponent(state.settings.model)}&engine=${encodeURIComponent(state.settings.engine || 'baidu')}`;
         const evtSource = new EventSource(sseUrl);
         activeSingleEvtSource = evtSource;
 
@@ -1229,7 +1297,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const prompt = encodeURIComponent(getSelectedPrompt());
         const model = encodeURIComponent(state.settings.model);
-        const sseUrl = `/api/document/${state.docId}/ocr-all?prompt=${prompt}&model=${model}`;
+        const sseUrl = `/api/document/${state.docId}/ocr-all?prompt=${prompt}&model=${model}&engine=${encodeURIComponent(state.settings.engine || 'baidu')}`;
 
         addLog('OCR', `Avvio elaborazione batch di tutte le ${state.totalPages} pagine... (Auto-Sync: ${state.autoSync ? 'ON' : 'OFF'})`);
         const evtSource = new EventSource(sseUrl);
@@ -1558,6 +1626,48 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
+    // Datalab UI Controls
+    if (elements.btnToggleDatalabKey && elements.settingDatalabApiKey) {
+        elements.btnToggleDatalabKey.addEventListener('click', () => {
+            const isPw = elements.settingDatalabApiKey.type === 'password';
+            elements.settingDatalabApiKey.type = isPw ? 'text' : 'password';
+            elements.btnToggleDatalabKey.innerHTML = isPw ? '<i data-lucide="eye-off" class="w-3.5 h-3.5"></i>' : '<i data-lucide="eye" class="w-3.5 h-3.5"></i>';
+            refreshIcons();
+        });
+    }
+
+    if (elements.btnTestDatalab) {
+        elements.btnTestDatalab.addEventListener('click', async () => {
+            const enteredKey = elements.settingDatalabApiKey ? elements.settingDatalabApiKey.value.trim() : '';
+            elements.datalabStatusFeedback.classList.remove('hidden');
+            elements.datalabStatusFeedback.className = 'mt-1.5 text-[11px] text-blue-400 flex items-center space-x-1';
+            elements.datalabStatusFeedback.innerHTML = '<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>Verifica connessione Datalab in corso...</span>';
+            refreshIcons();
+
+            try {
+                const res = await fetch('/api/datalab/test', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ api_key: enteredKey || null })
+                });
+                const data = await res.json();
+                if (data.valid) {
+                    elements.datalabStatusFeedback.className = 'mt-1.5 text-[11px] text-emerald-400 flex items-center space-x-1';
+                    elements.datalabStatusFeedback.innerHTML = `<i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>${data.message || 'Chiave API Datalab valida.'}</span>`;
+                    state.settings.hasDatalabKey = true;
+                    syncEngineUi();
+                } else {
+                    elements.datalabStatusFeedback.className = 'mt-1.5 text-[11px] text-rose-400 flex items-center space-x-1';
+                    elements.datalabStatusFeedback.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i><span>${data.error || 'Connessione Datalab fallita.'}</span>`;
+                }
+            } catch (err) {
+                elements.datalabStatusFeedback.className = 'mt-1.5 text-[11px] text-rose-400 flex items-center space-x-1';
+                elements.datalabStatusFeedback.innerHTML = `<i data-lucide="alert-circle" class="w-3.5 h-3.5"></i><span>Errore di rete: ${err.message}</span>`;
+            }
+            refreshIcons();
+        });
+    }
+
     // Settings Modal
     elements.btnOpenSettings.addEventListener('click', () => {
         openSettingsModal();
@@ -1569,31 +1679,47 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     elements.btnSaveSettings.addEventListener('click', async () => {
+        state.settings.engine = elements.settingDefaultEngine ? elements.settingDefaultEngine.value : (state.settings.engine || 'baidu');
         state.settings.ollamaUrl = elements.settingOllamaUrl.value.trim();
         state.settings.model = elements.settingModelName.value.trim();
         state.settings.dpi = parseInt(elements.settingPdfDpi.value, 10);
         state.settings.temperature = parseFloat(elements.settingTemperature.value);
 
-        localStorage.setItem('glm_ocr_settings', JSON.stringify(state.settings));
+        const newDatalabKey = elements.settingDatalabApiKey ? elements.settingDatalabApiKey.value.trim() : '';
 
-        // Notifica il backend del cambio configurazione per allineare l'istanza OcrEngine e salvare config.json
+        localStorage.setItem('baidu_ocr_settings', JSON.stringify(state.settings));
+
+        // Notifica il backend del cambio configurazione per persistere su config.json
         try {
-            await fetch('/api/settings/update', {
+            const payload = {
+                ocr_engine: state.settings.engine,
+                ollama_url: state.settings.ollamaUrl,
+                model: state.settings.model,
+                dpi: state.settings.dpi,
+                temperature: state.settings.temperature
+            };
+            if (newDatalabKey) {
+                payload.datalab_api_key = newDatalabKey;
+            }
+
+            const res = await fetch('/api/settings', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    ollama_url: state.settings.ollamaUrl,
-                    model: state.settings.model,
-                    dpi: state.settings.dpi,
-                    temperature: state.settings.temperature
-                })
+                body: JSON.stringify(payload)
             });
+            if (res.ok) {
+                const updated = await res.json();
+                if (updated.has_datalab_key !== undefined) state.settings.hasDatalabKey = updated.has_datalab_key;
+                if (newDatalabKey) {
+                    state.settings.datalabApiKeyMasked = newDatalabKey.substring(0, 3) + '***' + newDatalabKey.slice(-4);
+                }
+            }
         } catch (e) {
             console.warn('Could not sync settings to backend', e);
         }
 
         elements.settingsModal.classList.add('hidden');
-        addLog('INFO', `Impostazioni salvate: Server=${state.settings.ollamaUrl}, Modello=${state.settings.model}, DPI=${state.settings.dpi}`);
-        checkOllamaHealth();
+        syncEngineUi();
+        addLog('INFO', `Impostazioni salvate: Motore=${state.settings.engine}, Server=${state.settings.ollamaUrl}, Modello=${state.settings.model}, DPI=${state.settings.dpi}`);
     });
 });

@@ -5,6 +5,7 @@ from pathlib import Path
 # Add project root to sys.path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from unittest.mock import patch
 from PIL import Image, ImageDraw
 from fastapi.testclient import TestClient
 from app.main import app
@@ -24,6 +25,7 @@ def test_config():
     data = response.json()
     assert "prompts" in data
     assert "text" in data["prompts"]
+    assert data["prompts"]["text"]["prompt"] == "<image>document parsing."
 
 def test_upload_and_pipeline():
     # 1. Create test image
@@ -58,18 +60,24 @@ def test_upload_and_pipeline():
     assert len(img_resp.content) > 0
     print("Page image retrieved successfully, byte size:", len(img_resp.content))
 
-    # 4. OCR on page
-    ocr_resp = client.post(
-        f"/api/document/{doc_id}/page/1/ocr",
-        json={"prompt": "Text Recognition:"}
-    )
-    assert ocr_resp.status_code == 200
-    ocr_data = ocr_resp.json()
-    print("OCR response:", ocr_data)
-    assert ocr_data["success"] is True
-    page = ocr_data["page"]
-    assert "Invoice" in page["ocr_result"]
-    print("OCR Markdown result:\n", page["ocr_result"])
+    # 4. OCR on page (mocked engine call)
+    with patch("app.ocr_engine.OcrEngine.recognize_image", return_value={
+        "success": True,
+        "markdown": "# Invoice N. 450\n\n| Prodotto | Prezzo |\n| Monitor | 199 EUR |",
+        "raw_output": "# Invoice N. 450\n\n| Prodotto | Prezzo |\n| Monitor | 199 EUR |",
+        "duration_seconds": 0.4
+    }):
+        ocr_resp = client.post(
+            f"/api/document/{doc_id}/page/1/ocr",
+            json={"prompt": "<image>document parsing."}
+        )
+        assert ocr_resp.status_code == 200
+        ocr_data = ocr_resp.json()
+        print("OCR response:", ocr_data)
+        assert ocr_data["success"] is True
+        page = ocr_data["page"]
+        assert "Invoice" in page["ocr_result"]
+        print("OCR Markdown result:\n", page["ocr_result"])
 
     # 5. Export document
     export_resp = client.get(f"/api/document/{doc_id}/export")

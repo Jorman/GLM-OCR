@@ -23,3 +23,16 @@ _Avoid_: Simple scanning, digitization.
 **Prompt Preset**:
 A standardized inference instruction for GLM-OCR (General Text Recognition, Structured Tables, Mathematical Formulas) guiding the semantic output structure.
 _Avoid_: Visual mode, theme, skin.
+
+
+**Loop**:
+A degenerate OCR Extraction in which the model, after (or instead of) extracting the Page, keeps repeating the same word, line, heading or the whole Page, because it does not emit its end-of-sequence token. A Loop is only *confirmed* by a long repeated sequence (never by punctuation-only runs such as dotted leaders). See `docs/adr/0001-repetition-guard-never-drops-extracted-text.md`.
+_Avoid_: Hallucination (a Loop repeats real text; invented text is a separate failure), stutter, glitch.
+
+**Ground truth**:
+The text layer embedded in the source PDF, used as the independent reference when scoring an OCR Extraction. It is itself an old OCR and can contain errors, so pages with an unreliable layer are flagged for manual review.
+_Avoid_: Expected output, golden text.
+
+**Golden page**:
+A Page of the reference PDF with a recorded Ground truth and recorded model token streams, used by the benchmark to score coverage, invented text, Loops, reading order and seconds per page.
+_Avoid_: Sample page, test page.

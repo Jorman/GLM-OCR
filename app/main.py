@@ -14,13 +14,16 @@ from app.config import (
     BASE_DIR,
     OLLAMA_BASE_URL,
     DEFAULT_MODEL,
+    DEFAULT_ENGINE,
+    DATALAB_API_KEY,
     DEFAULT_DPI,
     DEFAULT_TEMPERATURE,
     MAX_UPLOAD_SIZE_MB,
     PROMPT_PRESETS,
     PageStatus,
     load_user_config,
-    save_user_config
+    save_user_config,
+    get_masked_api_key
 )
 from app.ocr_engine import OcrEngine
 from app.document_manager import DocumentManager
@@ -28,6 +31,11 @@ from app.pdf_converter import convert_document_to_pages_stream
 
 # Managers
 doc_manager = DocumentManager()
+
+def resolve_page_status(data: dict) -> str:
+    if data.get("status") == PageStatus.COMPLETED_WITH_WARNING or data.get("warning"):
+        return PageStatus.COMPLETED_WITH_WARNING
+    return data.get("status") or PageStatus.COMPLETED
 ocr_engine = OcrEngine()
 
 @asynccontextmanager
@@ -41,26 +49,35 @@ async def lifespan(app: FastAPI):
         pass
 
 app = FastAPI(
-    title="GLM-OCR Document Studio",
-    description="Convert dirty scans and PDFs into clean Markdown using local GLM-OCR",
-    version="1.1.0",
+    title="Baidu Unlimited-OCR & Datalab Studio",
+    description="Convert dirty scans and PDFs into clean Markdown using Baidu Unlimited-OCR and Datalab Cloud Engine",
+    version="2.0.0",
     lifespan=lifespan
 )
 
 # Models
 class PageOcrRequest(BaseModel):
-    prompt: Optional[str] = "Text Recognition:"
+    prompt: Optional[str] = "<image>document parsing."
     model: Optional[str] = None
     temperature: Optional[float] = 0.1
+    engine: Optional[str] = None
 
 class PageEditRequest(BaseModel):
     markdown: str
 
-class OllamaConfigRequest(BaseModel):
+class SettingsUpdateRequest(BaseModel):
     ollama_url: Optional[str] = None
     model: Optional[str] = None
     dpi: Optional[int] = None
     temperature: Optional[float] = None
+    ocr_engine: Optional[str] = None
+    datalab_api_key: Optional[str] = None
+
+# Backward compatibility alias
+OllamaConfigRequest = SettingsUpdateRequest
+
+class DatalabTestRequest(BaseModel):
+    api_key: Optional[str] = None
 
 # API Endpoints
 @app.get("/api/health")
@@ -80,8 +97,9 @@ async def pull_model(request: OllamaConfigRequest):
     )
 
 @app.post("/api/settings/update")
-async def update_settings(request: OllamaConfigRequest):
-    """Aggiorna le configurazioni globali dell'OcrEngine e le persiste su disco."""
+@app.post("/api/settings")
+async def update_settings(request: SettingsUpdateRequest):
+    """Aggiorna le configurazioni globali e le persiste su disco."""
     updates = {}
     if request.ollama_url:
         ocr_engine.base_url = request.ollama_url.rstrip("/")
@@ -93,25 +111,66 @@ async def update_settings(request: OllamaConfigRequest):
         updates["default_dpi"] = request.dpi
     if request.temperature is not None:
         updates["temperature"] = request.temperature
+    if request.ocr_engine:
+        updates["ocr_engine"] = request.ocr_engine.strip().lower()
+    if request.datalab_api_key is not None:
+        updates["datalab_api_key"] = request.datalab_api_key.strip()
 
     save_user_config(updates)
+    cfg = load_user_config()
+    current_key = cfg.get("datalab_api_key") or DATALAB_API_KEY
+
     return {
         "success": True,
         "base_url": ocr_engine.base_url,
-        "model": ocr_engine.model
+        "model": ocr_engine.model,
+        "ocr_engine": cfg.get("ocr_engine", DEFAULT_ENGINE),
+        "has_datalab_key": bool(current_key)
     }
 
 @app.get("/api/config")
+@app.get("/api/settings")
 async def get_configuration():
     """Restituisce le configurazioni salvate su disco e i preset dei prompt."""
     cfg = load_user_config()
+    current_key = cfg.get("datalab_api_key") or DATALAB_API_KEY
     return {
         "ollama_base_url": cfg.get("ollama_base_url", ocr_engine.base_url),
-        "default_model": cfg.get("default_model", ocr_engine.model),
+        "default_model": cfg.get("default_model", ocr_engine.model or DEFAULT_MODEL),
         "default_dpi": cfg.get("default_dpi", DEFAULT_DPI),
         "temperature": cfg.get("temperature", DEFAULT_TEMPERATURE),
+        "ocr_engine": cfg.get("ocr_engine", DEFAULT_ENGINE),
+        "default_engine": DEFAULT_ENGINE,
+        "has_datalab_key": bool(current_key),
+        "datalab_api_key_masked": get_masked_api_key(current_key),
         "prompts": PROMPT_PRESETS
     }
+
+@app.post("/api/datalab/test")
+async def test_datalab_connection(req: DatalabTestRequest):
+    """Verifica la validità della chiave API Datalab con una chiamata leggera senza conversioni."""
+    from datalab_sdk import DatalabClient
+    cfg = load_user_config()
+    key_to_test = req.api_key.strip() if req.api_key else (cfg.get("datalab_api_key") or DATALAB_API_KEY)
+    
+    if not key_to_test:
+        return {
+            "valid": False,
+            "error": "Nessuna API key Datalab specificata o presente nella configurazione."
+        }
+
+    try:
+        client = DatalabClient(api_key=key_to_test)
+        client.list_files(limit=1)
+        return {
+            "valid": True,
+            "message": "Connessione a Datalab riuscita con successo."
+        }
+    except Exception as e:
+        return {
+            "valid": False,
+            "error": str(e)
+        }
 
 @app.post("/api/upload")
 async def upload_document(
@@ -214,8 +273,9 @@ async def get_page_image(doc_id: str, page_num: int):
 async def stream_single_page_ocr(
     doc_id: str,
     page_num: int,
-    prompt: Optional[str] = "Text Recognition:",
-    model: Optional[str] = None
+    prompt: Optional[str] = None,
+    model: Optional[str] = None,
+    engine: Optional[str] = None
 ):
     """Esegue OCR su una singola pagina trasmettendo i token in streaming reale SSE."""
     page = doc_manager.get_page(doc_id, page_num)
@@ -225,26 +285,35 @@ async def stream_single_page_ocr(
     img_path = Path(page["file_path"])
     doc_manager.set_page_status(doc_id, page_num, PageStatus.PROCESSING)
 
+    cfg = load_user_config()
+    active_engine = engine or cfg.get("ocr_engine", DEFAULT_ENGINE)
+    target_prompt = prompt or PROMPT_PRESETS.get("document", "<image>document parsing.")
+    datalab_key = cfg.get("datalab_api_key") or DATALAB_API_KEY
+
     async def single_stream_generator():
         yield f"data: {json.dumps({'type': 'start', 'page_num': page_num})}\n\n"
 
         async for chunk in ocr_engine.recognize_image_stream(
             image_path=img_path,
-            prompt=prompt or "Text Recognition:",
-            model=model
+            prompt=target_prompt,
+            model=model,
+            engine=active_engine,
+            datalab_api_key=datalab_key
         ):
             if chunk["type"] == "token":
                 yield f"data: {json.dumps({'type': 'token', 'token': chunk['token'], 'page_num': page_num})}\n\n"
             elif chunk["type"] == "done":
+                page_status = resolve_page_status(chunk)
                 updated = doc_manager.update_page_ocr(
                     doc_id=doc_id,
                     page_num=page_num,
                     ocr_result=chunk["markdown"],
                     raw_output=chunk["raw_output"],
-                    status="completed",
-                    duration=chunk["duration_seconds"]
+                    status=page_status,
+                    duration=chunk["duration_seconds"],
+                    error_message=chunk.get("warning")
                 )
-                yield f"data: {json.dumps({'type': 'done', 'page': updated})}\n\n"
+                yield f"data: {json.dumps({'type': 'done', 'page': updated, 'warning': chunk.get('warning')})}\n\n"
             elif chunk["type"] == "error":
                 updated = doc_manager.update_page_ocr(
                     doc_id=doc_id,
@@ -281,25 +350,34 @@ async def process_single_page(
     img_path = Path(page["file_path"])
     doc_manager.set_page_status(doc_id, page_num, PageStatus.PROCESSING)
 
+    cfg = load_user_config()
+    active_engine = req.engine or cfg.get("ocr_engine", DEFAULT_ENGINE)
+    target_prompt = req.prompt or PROMPT_PRESETS.get("document", "<image>document parsing.")
+    datalab_key = cfg.get("datalab_api_key") or DATALAB_API_KEY
+
     options = {}
     if req.temperature is not None:
         options["temperature"] = req.temperature
 
     result = await ocr_engine.recognize_image(
         image_path=img_path,
-        prompt=req.prompt or "Text Recognition:",
+        prompt=target_prompt,
         model=req.model,
+        engine=active_engine,
+        datalab_api_key=datalab_key,
         custom_options=options
     )
 
     if result["success"]:
+        page_status = resolve_page_status(result)
         updated = doc_manager.update_page_ocr(
             doc_id=doc_id,
             page_num=page_num,
             ocr_result=result["markdown"],
             raw_output=result["raw_output"],
-            status="completed",
-            duration=result["duration_seconds"]
+            status=page_status,
+            duration=result["duration_seconds"],
+            error_message=result.get("warning")
         )
         return {
             "success": True,
@@ -338,13 +416,19 @@ async def save_page_edit(
 @app.get("/api/document/{doc_id}/ocr-all")
 async def process_all_pages_stream(
     doc_id: str,
-    prompt: Optional[str] = "Text Recognition:",
-    model: Optional[str] = None
+    prompt: Optional[str] = None,
+    model: Optional[str] = None,
+    engine: Optional[str] = None
 ):
     """Elabora tutte le pagine in streaming via Server-Sent Events (SSE) con token progressivi."""
     doc = doc_manager.get_document(doc_id)
     if not doc:
         raise HTTPException(status_code=404, detail="Documento non trovato")
+
+    cfg = load_user_config()
+    active_engine = engine or cfg.get("ocr_engine", DEFAULT_ENGINE)
+    target_prompt = prompt or PROMPT_PRESETS.get("document", "<image>document parsing.")
+    datalab_key = cfg.get("datalab_api_key") or DATALAB_API_KEY
 
     async def event_generator():
         pages = doc["pages"]
@@ -359,19 +443,23 @@ async def process_all_pages_stream(
             
             async for chunk in ocr_engine.recognize_image_stream(
                 image_path=img_path,
-                prompt=prompt or "Text Recognition:",
-                model=model
+                prompt=target_prompt,
+                model=model,
+                engine=active_engine,
+                datalab_api_key=datalab_key
             ):
                 if chunk["type"] == "token":
                     yield f"data: {json.dumps({'type': 'page_token', 'page_num': p_num, 'token': chunk['token']})}\n\n"
                 elif chunk["type"] == "done":
+                    page_status = resolve_page_status(chunk)
                     updated = doc_manager.update_page_ocr(
                         doc_id=doc_id,
                         page_num=p_num,
                         ocr_result=chunk["markdown"],
                         raw_output=chunk["raw_output"],
-                        status="completed",
-                        duration=chunk["duration_seconds"]
+                        status=page_status,
+                        duration=chunk["duration_seconds"],
+                        error_message=chunk.get("warning")
                     )
                     yield f"data: {json.dumps({'type': 'page_completed', 'page': updated, 'total': total})}\n\n"
                 elif chunk["type"] == "error":
@@ -437,4 +525,4 @@ async def root_index():
     index_file = static_dir / "index.html"
     if index_file.exists():
         return FileResponse(index_file)
-    return PlainTextResponse("GLM-OCR Studio - Caricamento frontend...")
+    return PlainTextResponse("Baidu Unlimited-OCR Studio - Caricamento frontend...")

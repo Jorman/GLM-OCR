@@ -1,0 +1,317 @@
+[
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.272662Z",
+    "response": "The",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.2847291Z",
+    "response": " image",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.2947536Z",
+    "response": " provided",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.3044412Z",
+    "response": " is",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.3141566Z",
+    "response": " too",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.3234703Z",
+    "response": " blur",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.3337233Z",
+    "response": "ry",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.3432219Z",
+    "response": " and",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.3527308Z",
+    "response": " low",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.3630019Z",
+    "response": "-res",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.3725204Z",
+    "response": "olution",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.3822435Z",
+    "response": " to",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.39144Z",
+    "response": " accurately",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.401959Z",
+    "response": " recognize",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.4114826Z",
+    "response": " any",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.4216445Z",
+    "response": " text",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.4323422Z",
+    "response": ".",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.4417873Z",
+    "response": " It",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.4521637Z",
+    "response": " appears",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.4626618Z",
+    "response": " to",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.4726855Z",
+    "response": " be",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.4829347Z",
+    "response": " a",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.4927973Z",
+    "response": " blank",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5030134Z",
+    "response": " or",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5124688Z",
+    "response": " partially",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5228611Z",
+    "response": " obsc",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5333995Z",
+    "response": "ured",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5437971Z",
+    "response": " document",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5528222Z",
+    "response": ".",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5631958Z",
+    "response": " Therefore",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5726357Z",
+    "response": ",",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5830109Z",
+    "response": " no",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.5929131Z",
+    "response": " text",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.6027625Z",
+    "response": " can",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.6116223Z",
+    "response": " be",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.6215059Z",
+    "response": " extracted",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.6320111Z",
+    "response": " from",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.6393721Z",
+    "response": " this",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.6503975Z",
+    "response": " image",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.6595174Z",
+    "response": ".",
+    "done": false
+  },
+  {
+    "model": "glm-ocr:latest",
+    "created_at": "2026-11-03T11:22:52.6691651Z",
+    "response": "",
+    "done": true,
+    "done_reason": "stop",
+    "context": [
+      59248,
+      59250,
+      59253,
+      10,
+      91,
+      4306,
+      45,
+      48,
+      93,
+      10026,
+      7404,
+      49600,
+      58,
+      59277,
+      59254,
+      10,
+      59267,
+      59268,
+      10,
+      1026,
+      5155,
+      5862,
+      398,
+      3971,
+      46540,
+      1189,
+      332,
+      4940,
+      17548,
+      7010,
+      320,
+      36314,
+      20051,
+      1367,
+      2815,
+      46,
+      1462,
+      14223,
+      320,
+      424,
+      261,
+      23814,
+      557,
+      39472,
+      50587,
+      4774,
+      4576,
+      46,
+      15678,
+      44,
+      1178,
+      2815,
+      749,
+      424,
+      43471,
+      680,
+      643,
+      5155,
+      46
+    ],
+    "total_duration": 695110800,
+    "load_duration": 29214200,
+    "prompt_eval_count": 4048,
+    "prompt_eval_cached_count": 4047,
+    "prompt_eval_duration": 10917000,
+    "eval_count": 41,
+    "eval_duration": 395750000
+  }
+]

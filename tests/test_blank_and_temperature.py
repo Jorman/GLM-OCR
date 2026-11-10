@@ -15,10 +15,9 @@ def test_default_temperature_is_zero():
     assert DEFAULT_CONFIG["temperature"] == 0.0
 
 def test_default_inference_options():
-    """Verifica che le opzioni predefinite proteggano contro i loop di ripetizione."""
+    """Verifica che le opzioni predefinite usino penalità neutra (1.0) e temperatura 0.0 (ADR 0001)."""
     assert DEFAULT_OPTIONS["temperature"] == 0.0
-    assert DEFAULT_OPTIONS["repeat_penalty"] >= 1.15
-    assert DEFAULT_OPTIONS["repeat_last_n"] >= 256
+    assert DEFAULT_OPTIONS["repeat_penalty"] == 1.0
 
 def test_is_blank_image_detection(tmp_path):
     """Verifica che un'immagine completamente bianca venga identificata come vuota e un'immagine con testo no."""
@@ -52,12 +51,11 @@ async def test_ocr_engine_handles_blank_image_without_ollama(tmp_path):
     assert result["markdown"] == "<!-- Pagina vuota -->"
     assert result["duration_seconds"] < 0.5
 
-def test_clean_markdown_collapses_degeneration_loops():
-    """Verifica che la pulizia markdown collassi i loop di degenerazione estremi (es. 30x APPROVED)."""
-    raw_loop = "CERTIFICATE\nAPPROVED " + ("APPROVED " * 30)
-    cleaned = OcrEngine.clean_markdown_output(raw_loop)
-    assert cleaned.count("APPROVED") == 1
-    assert cleaned.endswith("APPROVED")
+def test_clean_markdown_preserves_legitimate_content_and_outer_fences():
+    """Verifica che la pulizia markdown rimuova solo recinti esterni e token speciali senza alterare il testo (ADR 0001)."""
+    raw = "```markdown\nCERTIFICATE\nAPPROVED\n<|endoftext|>\n```"
+    cleaned = OcrEngine.clean_markdown_output(raw)
+    assert cleaned == "CERTIFICATE\nAPPROVED"
 
     fences_loop = "```markdown\n# Title\n```\n```\n```\n```"
     cleaned_fences = OcrEngine.clean_markdown_output(fences_loop)
