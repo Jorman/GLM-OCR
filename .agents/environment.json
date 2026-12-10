@@ -1,0 +1,3 @@
+{
+  "install": "git fetch origin --prune && python3 -m pip install --no-input -q -r requirements.txt pytest"
+}
