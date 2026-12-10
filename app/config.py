@@ -4,6 +4,7 @@ import json
 import tempfile
 from enum import Enum
 from pathlib import Path
+from typing import Optional
 
 class PageStatus(str, Enum):
     PENDING = "pending"

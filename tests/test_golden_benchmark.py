@@ -12,8 +12,23 @@ from tests.benchmark_metrics import (
     score_page
 )
 from tests.fake_ollama import FakeOllamaTransport
-from tests.run_benchmark import run_golden_benchmark
+from tests.run_benchmark import GOLDEN_PAGES, run_golden_benchmark
 from app.ocr_engine import OcrEngine
+
+
+def _require_golden_fixtures(require_streams: bool = True) -> None:
+    fixtures_dir = Path(__file__).parent / "fixtures" / "golden_pages"
+    missing = []
+    for item in GOLDEN_PAGES:
+        pn = item["num"]
+        required = [fixtures_dir / f"p{pn}.png", fixtures_dir / f"p{pn}_truth.txt"]
+        if require_streams:
+            required.append(fixtures_dir / f"p{pn}_stream.json")
+        for path in required:
+            if not path.exists():
+                missing.append(path.name)
+    if missing:
+        pytest.skip(f"Fixture golden_pages locali mancanti ({len(missing)} file): {', '.join(missing[:3])}...")
 
 def test_metrics_calculation():
     truth = "This is a clean test document with some important numbers 12345."
@@ -42,6 +57,7 @@ def test_metrics_calculation():
     assert detect_residual_loop(out_dots) is False
 
 def test_fake_ollama_replay_speed_and_determinism():
+    _require_golden_fixtures(require_streams=True)
     t0 = time.time()
     results = asyncio.run(run_golden_benchmark(mode="replay"))
     duration = time.time() - t0
@@ -62,6 +78,7 @@ def test_golden_benchmark_page4_and_page1_pass():
     - Pag. 1: copertura 1.0, loop rimosso, motivo stop
     - Pag. 4: copertura >= 0.97 (1298 caratteri), motivo stop
     """
+    _require_golden_fixtures(require_streams=True)
     results = {r["num"]: r for r in asyncio.run(run_golden_benchmark(mode="replay"))}
 
     # Pag. 1
@@ -80,5 +97,6 @@ def test_golden_benchmark_page4_and_page1_pass():
 @pytest.mark.live
 def test_live_benchmark():
     """Esegue il benchmark su Ollama live (opt-in via -m live)."""
+    _require_golden_fixtures(require_streams=False)
     results = asyncio.run(run_golden_benchmark(mode="live"))
     assert len(results) == 9

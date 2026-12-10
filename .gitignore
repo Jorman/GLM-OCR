@@ -96,6 +96,10 @@ $RECYCLE.BIN/
 # Local project documentation & specifications
 docs/
 
+# Local golden benchmark fixtures (derived from local reference documents)
+tests/fixtures/golden_pages/p*_stream.json
+tests/fixtures/golden_pages/p*_truth.txt
+
 # Editor / IDE directories
 .vscode/
 .idea/

@@ -1,6 +1,8 @@
+import os
 import sys
 import json
 from pathlib import Path
+import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from fastapi.testclient import TestClient
@@ -9,11 +11,14 @@ from app.main import app
 client = TestClient(app)
 
 def test_stream_page3():
-    # Use existing document folder if present
-    temp_dir = Path(r"c:\Users\franzinij\OneDrive - Zeppelin GmbH\Dokumente\GLM-OCR\storage\temp\1cddd47c-539b-4bb5-aae8-e5bede322852")
+    # Use local test document folder only when explicitly configured via env var
+    env_temp_dir = os.getenv("OCR_TEST_TEMP_DIR")
+    if not env_temp_dir:
+        pytest.skip("OCR_TEST_TEMP_DIR not set, skipping local stream test on page 3")
+
+    temp_dir = Path(env_temp_dir)
     if not temp_dir.exists():
-        print("User document temp dir not found, skipping stream test on page 3")
-        return
+        pytest.skip(f"Configured OCR_TEST_TEMP_DIR not found ({temp_dir}), skipping stream test on page 3")
 
     doc_id = "1cddd47c-539b-4bb5-aae8-e5bede322852"
     # Re-register document in doc_manager for this test process

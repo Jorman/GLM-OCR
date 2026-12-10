@@ -61,6 +61,14 @@ def test_benchmark_replay_page4_coverage_restored():
     la copertura deve salire da 0.39 a >= 0.97.
     """
     fixtures_dir = Path("tests/fixtures/golden_pages")
+    required = [
+        fixtures_dir / "p4.png",
+        fixtures_dir / "p4_truth.txt",
+        fixtures_dir / "p4_stream.json",
+    ]
+    if not all(p.exists() for p in required):
+        pytest.skip("Fixture golden_pages locali per pag. 4 non presenti")
+
     transport = FakeOllamaTransport(fixtures_dir)
     engine = OcrEngine(transport=transport)
 

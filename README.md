@@ -7,7 +7,7 @@ High-performance local web application for optical character recognition (OCR) o
 ## 🚀 Quick Start
 
 ### Method 1: Double-click with `run.bat` (Recommended on Windows)
-Simply double-click [`run.bat`](file:///c:/Users/franzinij/OneDrive%20-%20Zeppelin%20GmbH/Dokumente/GLM-OCR/run.bat):
+Simply double-click `run.bat`:
 1. Verifies Python availability.
 2. Checks that local Ollama service (`http://localhost:11434`) is running.
 3. Checks port availability (default `8000`), automatically assigning an alternative port if busy.

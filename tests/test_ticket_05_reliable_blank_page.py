@@ -17,6 +17,8 @@ def test_pure_white_is_detected_blank(tmp_path):
 
 def test_page18_scan_noise_is_detected_blank():
     p18 = Path("tests/fixtures/golden_pages/p18.png")
+    if not p18.exists():
+        pytest.skip("Fixture locale p18.png non presente")
     assert is_blank_image(p18) is True
 
 def test_small_page_number_is_not_blank(tmp_path):
@@ -36,8 +38,10 @@ def test_light_text_is_not_blank(tmp_path):
     assert is_blank_image(img_path) is False
 
 def test_no_false_positives_on_golden_pages():
-    for pn in [1, 3, 4, 9, 19, 25, 26, 33]:
-        p = Path("tests/fixtures/golden_pages") / f"p{pn}.png"
+    pages = [Path("tests/fixtures/golden_pages") / f"p{pn}.png" for pn in [1, 3, 4, 9, 19, 25, 26, 33]]
+    if not all(p.exists() for p in pages):
+        pytest.skip("Fixture locali golden_pages/*.png non presenti")
+    for pn, p in zip([1, 3, 4, 9, 19, 25, 26, 33], pages):
         assert is_blank_image(p) is False, f"Pagina {pn} scambiata erroneamente per vuota"
 
 def test_blank_page_recognize_does_not_call_ollama(tmp_path):

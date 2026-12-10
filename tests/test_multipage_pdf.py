@@ -15,7 +15,7 @@ def test_multipage_pdf():
     
     # Page 1
     p1 = doc.new_page(width=595, height=842)
-    p1.insert_text((50, 80), "Page 1: Zeppelin OCR Overview", fontsize=18)
+    p1.insert_text((50, 80), "Page 1: Sample OCR Overview", fontsize=18)
     p1.insert_text((50, 120), "This is the first page of our multi-page test document.", fontsize=12)
 
     # Page 2
